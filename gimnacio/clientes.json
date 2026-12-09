@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "cliente": "Carlos Mendoza",
+    "entrenador": "Luis Torres",
+    "membresia": "Mensual Basica",
+    "precio": 35.0,
+    "rutina": "Cardio y Resistencia",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 2,
+    "cliente": "Ana Sofia Gomez",
+    "entrenador": "Maria Fernanda Ruiz",
+    "membresia": "Trimestral Plus",
+    "precio": 95.0,
+    "rutina": "Tonificacion General",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 3,
+    "cliente": "Diego Paredes",
+    "entrenador": "Luis Torres",
+    "membresia": "Anual VIP",
+    "precio": 320.0,
+    "rutina": "Hipertrofia Muscular",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 4,
+    "cliente": "Valeria Castro",
+    "entrenador": "Jorge Salazar",
+    "membresia": "Mensual Basica",
+    "precio": 35.0,
+    "rutina": "Perdida de Peso",
+    "estadoPago": "Pendiente"
+  },
+  {
+    "id": 5,
+    "cliente": "Mateo Herrera",
+    "entrenador": "Maria Fernanda Ruiz",
+    "membresia": "Semestral Pro",
+    "precio": 180.0,
+    "rutina": "Fuerza y Potencia",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 6,
+    "cliente": "Camila Ortega",
+    "entrenador": "Jorge Salazar",
+    "membresia": "Trimestral Plus",
+    "precio": 95.0,
+    "rutina": "Funcional y Movilidad",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 7,
+    "cliente": "Sebastian Mora",
+    "entrenador": "Luis Torres",
+    "membresia": "Mensual Basica",
+    "precio": 35.0,
+    "rutina": "Iniciacion Pesas",
+    "estadoPago": "Pendiente"
+  },
+  {
+    "id": 8,
+    "cliente": "Gabriela Vargas",
+    "entrenador": "Maria Fernanda Ruiz",
+    "membresia": "Anual VIP",
+    "precio": 320.0,
+    "rutina": "Cross Training",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 9,
+    "cliente": "Andres Benitez",
+    "entrenador": "Jorge Salazar",
+    "membresia": "Semestral Pro",
+    "precio": 180.0,
+    "rutina": "Definicion Muscular",
+    "estadoPago": "Pagado"
+  },
+  {
+    "id": 10,
+    "cliente": "Lucia Morales",
+    "entrenador": "Luis Torres",
+    "membresia": "Trimestral Plus",
+    "precio": 95.0,
+    "rutina": "Cardio HIIT",
+    "estadoPago": "Pendiente"
+  }
+]
