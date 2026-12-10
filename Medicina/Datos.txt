@@ -1,0 +1,6 @@
+"P23", "Paracetamol Forte", "BAYER", 50, 3.50
+"I45", "Ibuprofeno 400mg", "PFIZER", 30, 4.25
+"A12", "Amoxicilina 500mg", "MK", 20, 6.80
+"O08", "Omeprazol 20mg", "GENFAR", 40, 5.10
+"L19", "Loratadina 10mg", "SANOFI", 60, 2.75
+"L84", "Losartan Potasico 50mg", "NOVARTIS", 25, 8.90
