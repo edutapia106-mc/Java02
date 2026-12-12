@@ -1,3 +1,15 @@
+edu\ServicioGimnasio.class
+edu\RegistroGimnasio.class
+edu\SelectorSalida.class
+edu\App.class
+edu\LectorJson.class
+edu\SalidaGimnasio.class
+edu\LectorTxt.class
+edu\SalidaConsola.class
+edu\DatoInvalidoException.class
 edu\Gimnasio.class
 edu\Principal.class
-edu\App.class
+edu\ValidadorGimnasio.class
+edu\SalidaLog.class
+edu\LectorRegistros.class
+edu\SalidaHtml.class

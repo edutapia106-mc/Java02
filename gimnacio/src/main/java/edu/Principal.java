@@ -1,34 +1,63 @@
 package edu;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Principal {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        SalidaGimnasio consola = new SalidaConsola();
+        ValidadorGimnasio validador = new ValidadorGimnasio();
+        SelectorSalida selectorSalida = new SelectorSalida();
 
-        Gimnasio gimnasio = new Gimnasio("Gimnasio Central");
-        gimnasio.cargarJsonDesdeRecurso("/gimnasio.json");
-        gimnasio.mostrarRegistros();
+        try (Scanner scanner = new Scanner(System.in)) {
+            Gimnasio gimnasio = new Gimnasio("Gimnasio Central", validador, consola);
 
-        double totalPagado = gimnasio.sumarPorEstadoPago("Pagado");
-        double totalPendiente = gimnasio.sumarPorEstadoPago("Pendiente");
-        System.out.printf("%nTotal Pagado: $%.2f | Total Pendiente: $%.2f%n", totalPagado, totalPendiente);
+            consola.emitir("Tipo de archivo a leer (txt / json): ");
+            String tipoArchivo = scanner.nextLine();
 
-        System.out.print("\nIngresa un numero para calcular raiz cuadrada y cubica: ");
-        double numero = scanner.nextDouble();
+            consola.emitir("Nombre o ruta del archivo: ");
+            String rutaArchivo = scanner.nextLine();
 
-        System.out.print("Ingresa la base para la potencia: ");
-        double base = scanner.nextDouble();
+            gimnasio.cargarRegistros(tipoArchivo, rutaArchivo);
 
-        System.out.print("Ingresa el exponente para la potencia: ");
-        double exponente = scanner.nextDouble();
+            consola.emitir("Ingresa un numero para raiz cuadrada y cubica: ");
+            double numero = Double.parseDouble(scanner.nextLine().trim());
 
-        System.out.println("\n=== RESULTADOS ===");
-        System.out.println("Raiz cuadrada de " + numero + " = " + gimnasio.calcularRaizCuadrada(numero));
-        System.out.println("Raiz cubica de " + numero + " = " + gimnasio.calcularRaizCubica(numero));
-        System.out.println("Potencia (" + base + " ^ " + exponente + ") = " + gimnasio.calcularPotencia(base, exponente));
+            consola.emitir("Ingresa la base para la potencia: ");
+            double base = Double.parseDouble(scanner.nextLine().trim());
 
-        scanner.close();
+            consola.emitir("Ingresa el exponente para la potencia: ");
+            double exponente = Double.parseDouble(scanner.nextLine().trim());
+
+            SalidaGimnasio destino = selectorSalida.elegirSalida(scanner);
+            gimnasio.configurarSalida(destino);
+            gimnasio.emitirReporte(numero, base, exponente);
+
+            if (!(destino instanceof SalidaConsola)) {
+                consola.emitir("Reporte enviado correctamente al canal seleccionado.\n");
+            }
+
+        } catch (DatoInvalidoException e) {
+            try {
+                consola.emitir("Error de validacion de datos: " + e.getMessage() + "\n");
+            } catch (IOException ignored) {
+            }
+        } catch (NumberFormatException e) {
+            try {
+                consola.emitir("Error de entrada numerica: ingresa valores numericos validos.\n");
+            } catch (IOException ignored) {
+            }
+        } catch (IOException e) {
+            try {
+                consola.emitir("Error de entrada/salida: " + e.getMessage() + "\n");
+            } catch (IOException ignored) {
+            }
+        } catch (Exception e) {
+            try {
+                consola.emitir("Error del sistema: " + e.getMessage() + "\n");
+            } catch (IOException ignored) {
+            }
+        }
     }
 }
