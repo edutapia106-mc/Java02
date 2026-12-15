@@ -1,0 +1,6 @@
+[
+    {        "codigo":"A001",        "nombre":"Paracetamol",        "laboratorio":"BAYER"    } ,    {        "codigo":"CD01",        "nombre":"Acetaminofen",
+        "laboratorio":"MK"    } ,    
+{ "codigo":"GF23",   "nombre":"Ibuprofeno","laboratorio":"GENFAR"  }  ,
+{ "codigo":"FIN2",   "nombre":"Finalin Plus","laboratorio":"MK"  }  
+]

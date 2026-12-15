@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+</head>
+
+<body>
+  <h2> Lista de Medicinas </h2>
+  </ListaMedicina>
+</html>

@@ -1,0 +1,3 @@
+P001;Paracetamol;BAYER;2;0.23
+AC43;Acetaminofen;MK;23;1.24
+AS33;Aspirina;BAYER;6;0.95
