@@ -1,5 +1,6 @@
 edu\ServicioGimnasio.class
 edu\RegistroGimnasio.class
+edu\AppSwing.class
 edu\SelectorSalida.class
 edu\App.class
 edu\LectorJson.class
@@ -9,6 +10,7 @@ edu\SalidaConsola.class
 edu\DatoInvalidoException.class
 edu\Gimnasio.class
 edu\Principal.class
+edu\VentanaGimnasio.class
 edu\ValidadorGimnasio.class
 edu\SalidaLog.class
 edu\LectorRegistros.class
