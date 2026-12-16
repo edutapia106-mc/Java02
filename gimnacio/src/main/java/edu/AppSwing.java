@@ -1,5 +1,7 @@
 package edu;
 
+import edu.presentacion.VentanaGimnasio;
+
 import javax.swing.SwingUtilities;
 
 public class AppSwing {

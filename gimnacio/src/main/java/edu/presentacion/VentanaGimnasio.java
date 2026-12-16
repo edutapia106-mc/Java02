@@ -1,9 +1,13 @@
-package edu;
+package edu.presentacion;
+
+import edu.dominio.DatoInvalidoException;
+import edu.dominio.Gimnasio;
+import edu.dominio.RegistroGimnasio;
+import edu.dominio.ValidadorGimnasio;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -51,14 +55,12 @@ public class VentanaGimnasio extends JFrame {
         lblTitulo.setForeground(new Color(25, 65, 135));
         panelPrincipal.add(lblTitulo, BorderLayout.NORTH);
 
-        // Panel de formulario
         JPanel panelForm = new JPanel(new GridBagLayout());
         panelForm.setBorder(BorderFactory.createTitledBorder("Registro de Socio / Membresia"));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 6, 5, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Fila 0: ID y Nombre
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.2;
         panelForm.add(new JLabel("ID Socio:"), gbc);
         txtIdSocio = new JTextField();
@@ -71,7 +73,6 @@ public class VentanaGimnasio extends JFrame {
         gbc.gridx = 3; gbc.weightx = 0.3;
         panelForm.add(txtNombreSocio, gbc);
 
-        // Fila 1: Entrenador y Plan
         gbc.gridx = 0; gbc.gridy = 1;
         panelForm.add(new JLabel("Entrenador:"), gbc);
         txtEntrenador = new JTextField();
@@ -86,7 +87,6 @@ public class VentanaGimnasio extends JFrame {
         gbc.gridx = 3;
         panelForm.add(cmbPlan, gbc);
 
-        // Fila 2: Monto y Objetivo
         gbc.gridx = 0; gbc.gridy = 2;
         panelForm.add(new JLabel("Monto ($):"), gbc);
         txtMonto = new JTextField("35.00");
@@ -101,7 +101,6 @@ public class VentanaGimnasio extends JFrame {
         gbc.gridx = 3;
         panelForm.add(cmbObjetivo, gbc);
 
-        // Fila 3: Estado de pago y Archivo TXT
         gbc.gridx = 0; gbc.gridy = 3;
         panelForm.add(new JLabel("Estado de Pago:"), gbc);
         cmbEstadoPago = new JComboBox<>(new String[]{"Pagado", "Pendiente"});
@@ -114,7 +113,6 @@ public class VentanaGimnasio extends JFrame {
         gbc.gridx = 3;
         panelForm.add(txtArchivoDatos, gbc);
 
-        // Fila 4: Canal de salida para reporte
         gbc.gridx = 0; gbc.gridy = 4;
         panelForm.add(new JLabel("Exportar Reporte:"), gbc);
         cmbCanalSalida = new JComboBox<>(new String[]{
@@ -124,7 +122,6 @@ public class VentanaGimnasio extends JFrame {
         panelForm.add(cmbCanalSalida, gbc);
         gbc.gridwidth = 1;
 
-        // Fila 5: Botones
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 4));
         JButton btnRegistrar = new JButton("Registrar Compra");
         btnRegistrar.setBackground(new Color(30, 100, 210));
@@ -143,7 +140,6 @@ public class VentanaGimnasio extends JFrame {
         gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 4;
         panelForm.add(panelBotones, gbc);
 
-        // Area de salida
         txtAreaReporte = new JTextArea(14, 60);
         txtAreaReporte.setEditable(false);
         txtAreaReporte.setFont(new Font("Consolas", Font.PLAIN, 12));
@@ -161,7 +157,6 @@ public class VentanaGimnasio extends JFrame {
 
         add(panelPrincipal);
 
-        // Eventos
         btnRegistrar.addActionListener(e -> registrarNuevoSocio());
         btnCargarArchivo.addActionListener(e -> cargarDesdeArchivo());
         btnGenerarReporte.addActionListener(e -> emitirReporteSeleccionado());
@@ -170,17 +165,14 @@ public class VentanaGimnasio extends JFrame {
 
     private void registrarNuevoSocio() {
         try {
-            String id = validarNoVacio(txtIdSocio.getText(), "ID Socio");
-            String nombre = validarNoVacio(txtNombreSocio.getText(), "Nombre Socio");
-            String entrenador = validarNoVacio(txtEntrenador.getText(), "Entrenador");
+            String id = validador.validarTexto(txtIdSocio.getText(), "ID Socio");
+            String nombre = validador.validarTexto(txtNombreSocio.getText(), "Nombre Socio");
+            String entrenador = validador.validarTexto(txtEntrenador.getText(), "Entrenador");
             String plan = (String) cmbPlan.getSelectedItem();
-            double monto = Double.parseDouble(txtMonto.getText().trim());
-            if (monto <= 0) {
-                throw new DatoInvalidoException("El monto debe ser mayor a 0.");
-            }
+            double monto = validador.validarMonto(txtMonto.getText());
             String objetivo = (String) cmbObjetivo.getSelectedItem();
             String estado = (String) cmbEstadoPago.getSelectedItem();
-            String archivo = validarNoVacio(txtArchivoDatos.getText(), "Archivo TXT");
+            String archivo = validador.validarTexto(txtArchivoDatos.getText(), "Archivo TXT");
 
             String linea = String.format(Locale.ROOT, "%s|%s|%s|%s|%.2f|%s|%s%n",
                     id, nombre, entrenador, plan, monto, objetivo, estado);
@@ -196,11 +188,6 @@ public class VentanaGimnasio extends JFrame {
                     "Registro Exitoso",
                     JOptionPane.INFORMATION_MESSAGE);
 
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Ingresa un monto numerico valido (ejemplo: 35.00).",
-                    "Error de Formato",
-                    JOptionPane.WARNING_MESSAGE);
         } catch (DatoInvalidoException ex) {
             JOptionPane.showMessageDialog(this,
                     ex.getMessage(),
@@ -216,7 +203,7 @@ public class VentanaGimnasio extends JFrame {
 
     private void cargarDesdeArchivo() {
         try {
-            String archivo = validarNoVacio(txtArchivoDatos.getText(), "Archivo TXT");
+            String archivo = validador.validarTexto(txtArchivoDatos.getText(), "Archivo TXT");
             gimnasio.cargarRegistros("txt", archivo);
             actualizarVistaRegistros();
             JOptionPane.showMessageDialog(this,
@@ -280,13 +267,6 @@ public class VentanaGimnasio extends JFrame {
         double pendiente = gimnasio.sumarPorEstadoPago("Pendiente");
         lblTotales.setText(String.format(Locale.ROOT,
                 "Total Pagado: $%.2f | Total Pendiente: $%.2f", pagado, pendiente));
-    }
-
-    private String validarNoVacio(String valor, String campo) throws DatoInvalidoException {
-        if (valor == null || valor.trim().isEmpty()) {
-            throw new DatoInvalidoException("El campo '" + campo + "' es obligatorio.");
-        }
-        return valor.trim();
     }
 
     private void limpiarCampos() {

@@ -1,4 +1,8 @@
-package edu;
+package edu.infraestructura;
+
+import edu.dominio.DatoInvalidoException;
+import edu.dominio.RegistroGimnasio;
+import edu.dominio.ValidadorGimnasio;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -9,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LectorTxt implements LectorRegistros {
-
     private final ValidadorGimnasio validador;
 
     public LectorTxt(ValidadorGimnasio validador) {
@@ -20,32 +23,26 @@ public class LectorTxt implements LectorRegistros {
     public List<RegistroGimnasio> leer(String rutaArchivo) throws IOException, DatoInvalidoException {
         Path path = Paths.get(rutaArchivo);
         if (!Files.exists(path)) {
-            throw new IOException("No existe el archivo TXT: " + rutaArchivo);
+            throw new IOException("No se encontro el archivo TXT: " + rutaArchivo);
         }
 
         List<String> lineas = Files.readAllLines(path, StandardCharsets.UTF_8);
-        List<RegistroGimnasio> registros = new ArrayList<>();
+        List<RegistroGimnasio> lista = new ArrayList<>();
+        int numLinea = 0;
 
-        for (int i = 0; i < lineas.size(); i++) {
-            String linea = lineas.get(i).trim();
-            if (linea.isEmpty() || linea.startsWith("#")) {
+        for (String linea : lineas) {
+            numLinea++;
+            if (linea.trim().isEmpty()) {
                 continue;
             }
-            // Formato esperado por linea: id|cliente|entrenador|membresia|precio|rutina|estadoPago
             String[] partes = linea.split("\\|");
             if (partes.length != 7) {
-                throw new DatoInvalidoException(
-                        "Error en linea " + (i + 1) + " del TXT: se esperan 7 campos separados por '|'."
-                );
+                throw new DatoInvalidoException("Formato invalido en linea " + numLinea + " (se esperaban 7 campos separados por '|').");
             }
-            registros.add(validador.validarYConstruir(
+            lista.add(validador.validarRegistro(
                     partes[0], partes[1], partes[2], partes[3], partes[4], partes[5], partes[6]
             ));
         }
-
-        if (registros.isEmpty()) {
-            throw new DatoInvalidoException("El archivo TXT no contiene registros validos: " + rutaArchivo);
-        }
-        return registros;
+        return lista;
     }
 }
