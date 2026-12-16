@@ -4,14 +4,14 @@
   <modelVersion>4.0.0</modelVersion>
 
   <!-- Identificación del proyecto -->
-  <groupId>vic</groupId>
+  <groupId>eduardo</groupId>
   <artifactId>farmacia</artifactId>
   <version>1.0-SNAPSHOT</version>
 
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <exec.mainClass>vic.App</exec.mainClass>
+    <exec.mainClass>eduardo.App</exec.mainClass>
   </properties>
 
   <!-- Bibliotecas externas que necesita el proyecto -->

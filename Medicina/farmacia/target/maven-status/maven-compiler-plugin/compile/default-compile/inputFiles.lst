@@ -1,5 +1,7 @@
 C:\progs\Medicina\farmacia\src\main\java\eduardo\aplicacion\MedicinaRepositorioFactory.java
+C:\progs\Medicina\farmacia\src\main\java\eduardo\aplicacion\MedicinaSalidaFactory.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\App.java
+C:\progs\Medicina\farmacia\src\main\java\eduardo\dominio\Configuracion.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\dominio\Medicina.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorio.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorioJSON.java
@@ -7,3 +9,4 @@ C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaReposit
 C:\progs\Medicina\farmacia\src\main\java\eduardo\presentacion\MedicinaConsola.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\presentacion\MedicinaHTML.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\presentacion\MedicinaSalida.java
+C:\progs\Medicina\farmacia\src\main\java\eduardo\presentacion\MedicinaVentana.java

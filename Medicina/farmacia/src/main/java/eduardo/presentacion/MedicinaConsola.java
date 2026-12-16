@@ -4,7 +4,7 @@ import eduardo.dominio.Medicina;
 
 import java.util.List;
 
-public class MedicinaConsola{
+public class MedicinaConsola implements MedicinaSalida {
   // Atributos
   // Constructor
   // Métodos
