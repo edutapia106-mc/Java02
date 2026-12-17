@@ -1,11 +1,14 @@
-eduardo\infraestructura\MedicinaRepositorioTXT.class
 eduardo\dominio\Medicina.class
 eduardo\presentacion\MedicinaConsola.class
+eduardo\presentacion\MedicinaTabla.class
+eduardo\presentacion\MedicinaFormulario.class
+eduardo\infraestructura\MedicinaRepositorio.class
+eduardo\aplicacion\ConfiguracionFactory.class
+eduardo\infraestructura\MedicinaRepositorioTXT.class
 eduardo\dominio\Configuracion.class
 eduardo\aplicacion\MedicinaSalidaFactory.class
 eduardo\presentacion\MedicinaVentana.class
 eduardo\aplicacion\MedicinaRepositorioFactory.class
-eduardo\infraestructura\MedicinaRepositorio.class
 eduardo\presentacion\MedicinaSalida.class
 eduardo\presentacion\MedicinaHTML.class
 eduardo\infraestructura\MedicinaRepositorioJSON.class

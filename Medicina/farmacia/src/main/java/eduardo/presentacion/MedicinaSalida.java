@@ -5,5 +5,6 @@ import eduardo.dominio.Medicina;
 
 public interface MedicinaSalida{
 
-    public void show(List<Medicina> lista);
+   public void show(List<Medicina> lista);
+
 }

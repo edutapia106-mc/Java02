@@ -1,12 +1,10 @@
 package eduardo.presentacion;
 
 import eduardo.dominio.Medicina;
+import java.awt.BorderLayout;
 import java.util.List;
 import javax.swing.JFrame;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.SwingUtilities;
-import javax.swing.table.DefaultTableModel;
 
 public class MedicinaVentana implements MedicinaSalida {
   // Atributos
@@ -32,25 +30,16 @@ public class MedicinaVentana implements MedicinaSalida {
     ventana.setSize(largo, alto);
     ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     ventana.setLocationRelativeTo(null);
+    ventana.setLayout(new BorderLayout(10, 10));
 
-    // Configurar la tabla
-    String[] columnas = {"Codigo", "Medicina", "Laboratorio"};
-    DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+    // Formulario a la izquierda
+    MedicinaFormulario formulario = new MedicinaFormulario();
+    ventana.add(formulario.getPanel(), BorderLayout.WEST);
 
-    if (lista != null) {
-      for (Medicina medicina : lista) {
-        Object[] fila = {
-            medicina.getCodigo(),
-            medicina.getNombre(),
-            medicina.getLaboratorio()
-        };
-        modelo.addRow(fila);
-      }
-    }
+    // Tabla a la derecha (ocupa el centro restante)
+    MedicinaTabla tabla = new MedicinaTabla(lista);
+    ventana.add(tabla.getPanel(), BorderLayout.CENTER);
 
-    JTable tabla = new JTable(modelo);
-    JScrollPane panel = new JScrollPane(tabla);
-    ventana.add(panel);
     ventana.setVisible(true);
   }
 }
