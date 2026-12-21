@@ -3,6 +3,7 @@ eduardo\presentacion\MedicinaConsola.class
 eduardo\presentacion\MedicinaTabla.class
 eduardo\presentacion\MedicinaFormulario.class
 eduardo\infraestructura\MedicinaRepositorio.class
+eduardo\infraestructura\MedicinaRepositorioDB.class
 eduardo\aplicacion\ConfiguracionFactory.class
 eduardo\infraestructura\MedicinaRepositorioTXT.class
 eduardo\dominio\Configuracion.class

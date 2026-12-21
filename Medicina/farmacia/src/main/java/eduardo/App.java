@@ -16,10 +16,7 @@ public class App {
 
       Configuracion config = ConfiguracionFactory.get();
 
-      MedicinaRepositorio repo = MedicinaRepositorioFactory.get(
-         config.getTipoArchivo(),
-         config.getNombreArchivo()
-      );
+      MedicinaRepositorio repo = MedicinaRepositorioFactory.get(config);
 
       List<Medicina> lista = repo.getAll();
 

@@ -4,6 +4,9 @@
       "nombreArchivo": "datos/datos.json",
       "tipoSalida": "Ventana",
       "nombreArchivoHTML": "resultados/lista.html",
-      "nombrePlantillaHTML": "resursos/plantillaHTML.txt"
+      "nombrePlantillaHTML": "resursos/plantillaHTML.txt",
+      "DB_Database": "MySQL:driver:farmaciadb",
+      "DB_User": "admin",
+      "DB_Password": "admin"
    }
 ]

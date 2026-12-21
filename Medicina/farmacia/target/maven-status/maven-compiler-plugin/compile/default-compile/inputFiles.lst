@@ -5,6 +5,7 @@ C:\progs\Medicina\farmacia\src\main\java\eduardo\App.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\dominio\Configuracion.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\dominio\Medicina.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorio.java
+C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorioDB.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorioJSON.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\infraestructura\MedicinaRepositorioTXT.java
 C:\progs\Medicina\farmacia\src\main\java\eduardo\presentacion\MedicinaConsola.java
