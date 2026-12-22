@@ -11,9 +11,13 @@ C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaTrimestral.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaVip.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\RegistroGimnasio.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\ValidadorGimnasio.java
+C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\ConexionDB.java
 C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\LectorJson.java
 C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\LectorRegistros.java
 C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\LectorTxt.java
+C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\RegistroGimnasioRepositorioDB.java
+C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\ValidacionException.java
+C:\progs\Java02\gimnacio\src\main\java\edu\presentacion\PruebaConexionDB.java
 C:\progs\Java02\gimnacio\src\main\java\edu\presentacion\SalidaConsola.java
 C:\progs\Java02\gimnacio\src\main\java\edu\presentacion\SalidaGimnasio.java
 C:\progs\Java02\gimnacio\src\main\java\edu\presentacion\SalidaHtml.java
