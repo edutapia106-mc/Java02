@@ -1,7 +1,9 @@
+edu\dominio\MembresiaBasica.class
 edu\dominio\ValidadorGimnasio.class
 edu\infraestructura\LectorRegistros.class
 edu\aplicacion\ServicioGimnasio.class
 edu\infraestructura\LectorJson.class
+edu\dominio\MembresiaTrimestral.class
 edu\aplicacion\SelectorSalida.class
 edu\AppSwing.class
 edu\App.class
@@ -10,8 +12,11 @@ edu\dominio\RegistroGimnasio.class
 edu\presentacion\VentanaGimnasio.class
 edu\presentacion\SalidaHtml.class
 edu\Principal.class
+edu\DemoHerencia.class
 edu\presentacion\SalidaGimnasio.class
+edu\dominio\MembresiaVip.class
 edu\dominio\Gimnasio.class
 edu\presentacion\SalidaConsola.class
+edu\dominio\MembresiaGimnasio.class
 edu\presentacion\SalidaLog.class
 edu\dominio\DatoInvalidoException.class

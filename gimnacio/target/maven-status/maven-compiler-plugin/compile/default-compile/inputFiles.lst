@@ -2,8 +2,13 @@ C:\progs\Java02\gimnacio\src\main\java\edu\aplicacion\SelectorSalida.java
 C:\progs\Java02\gimnacio\src\main\java\edu\aplicacion\ServicioGimnasio.java
 C:\progs\Java02\gimnacio\src\main\java\edu\App.java
 C:\progs\Java02\gimnacio\src\main\java\edu\AppSwing.java
+C:\progs\Java02\gimnacio\src\main\java\edu\DemoHerencia.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\DatoInvalidoException.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\Gimnasio.java
+C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaBasica.java
+C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaGimnasio.java
+C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaTrimestral.java
+C:\progs\Java02\gimnacio\src\main\java\edu\dominio\MembresiaVip.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\RegistroGimnasio.java
 C:\progs\Java02\gimnacio\src\main\java\edu\dominio\ValidadorGimnasio.java
 C:\progs\Java02\gimnacio\src\main\java\edu\infraestructura\LectorJson.java
