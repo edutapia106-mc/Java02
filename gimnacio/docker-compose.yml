@@ -1,0 +1,17 @@
+services:
+  mysql-gimnasio:
+    image: mysql:8.0
+    container_name: mysql_gimnacio
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: gimnaciobd
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: adminpassword
+    ports:
+      - "3309:3306"
+    volumes:
+      - mysql_gimnacio_data:/var/lib/mysql
+
+volumes:
+  mysql_gimnacio_data:
